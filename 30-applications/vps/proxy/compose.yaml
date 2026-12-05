@@ -1,6 +1,6 @@
 services:
   haproxy:
-    image: haproxy:3.4.9-alpine
+    image: haproxy:3.5.0-alpine
     restart: unless-stopped
     # On the host's network so that connections from the VPN keep their source address
     network_mode: host
