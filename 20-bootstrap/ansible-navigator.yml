@@ -17,8 +17,12 @@ ansible-navigator:
       - "--userns=keep-id"
       # --ipc=host: keep-id + host IPC can't mount /dev/mqueue
       - "--ipc=private"
+      - "--userns=keep-id"
+      - "--ipc=private"
+      - "--network=host"
     image: ansible_ee:latest
     pull:
       policy: missing
   mode: stdout
   enable-prompts: true
+
