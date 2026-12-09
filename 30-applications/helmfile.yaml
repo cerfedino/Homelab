@@ -234,7 +234,7 @@ releases:
     namespace: windmill
     createNamespace: true
     chart: windmill/windmill
-    version: "4.0.332"
+    version: "4.0.333"
     wait: true
     values:
       - Applications/windmill/values.yaml.gotmpl
