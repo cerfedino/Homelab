@@ -188,7 +188,7 @@ releases:
     namespace: authentik
     createNamespace: true
     chart: authentik/authentik
-    version: "2026.8.6"
+    version: "2026.8.7"
     wait: true
     values:
       - authentik/values.yaml.gotmpl
