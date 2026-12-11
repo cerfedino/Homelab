@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=docker
-docker_version: 29.10.1
+docker_version: 29.10.2
 
 # renovate: datasource=github-releases depName=docker/compose
 docker_compose_version: 5.8.0
