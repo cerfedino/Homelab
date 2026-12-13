@@ -520,41 +520,41 @@
         }
       }
     },
-    "opentofu@1.13.9": {
-      "last_modified": "2026-11-23T13:34:36Z",
-      "resolved": "github:NixOS/nixpkgs/332be32d7d0c4a8958a51915e145e99171b16107#opentofu",
+    "opentofu@1.13.10": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#opentofu",
       "source": "devbox-search",
-      "version": "1.13.9",
+      "version": "1.13.10",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/3ws3cni7pcxm8ycbadfmdhw143p4azbi-opentofu-1.13.9",
+              "path": "/nix/store/ni20j0zl8z4qqqp9k9vbac3xnz6g5c0v-opentofu-1.13.10",
               "default": true
             }
           ],
-          "store_path": "/nix/store/3ws3cni7pcxm8ycbadfmdhw143p4azbi-opentofu-1.13.9"
+          "store_path": "/nix/store/ni20j0zl8z4qqqp9k9vbac3xnz6g5c0v-opentofu-1.13.10"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/kkwji6qj5hg5yqhqq7m78j8827258226-opentofu-1.13.9",
+              "path": "/nix/store/1ilpgkgqmriaixh0mn1is9iwrhly58mb-opentofu-1.13.10",
               "default": true
             }
           ],
-          "store_path": "/nix/store/kkwji6qj5hg5yqhqq7m78j8827258226-opentofu-1.13.9"
+          "store_path": "/nix/store/1ilpgkgqmriaixh0mn1is9iwrhly58mb-opentofu-1.13.10"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6qswpcix8xn16jf8rcsnzz4jxi8dkzqc-opentofu-1.13.9",
+              "path": "/nix/store/svzxwphxmrfld0blvjacvvfhyklahf75-opentofu-1.13.10",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6qswpcix8xn16jf8rcsnzz4jxi8dkzqc-opentofu-1.13.9"
+          "store_path": "/nix/store/svzxwphxmrfld0blvjacvvfhyklahf75-opentofu-1.13.10"
         }
       }
     },
