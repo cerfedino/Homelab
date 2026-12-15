@@ -275,7 +275,16 @@ networkpolicies:
           operator: In
           values:
             - collabora
-            - nextcloud-whiteboard
+    policyTypes: [Ingress]
+    rules:
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik
+  traefik-whiteboard:
+    forceRename: traefik-ingress-whiteboard
+    controller: whiteboard
     policyTypes: [Ingress]
     rules:
       ingress:
