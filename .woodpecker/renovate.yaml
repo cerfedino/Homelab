@@ -18,5 +18,9 @@ steps:
         from_secret: renovate_github_token
       GITHUB_COM_TOKEN:
         from_secret: renovate_github_token
+      RENOVATE_DETECT_HOST_RULES_FROM_ENV: "true"
+      DOCKER_GHCR_IO_USERNAME: cerfedino
+      DOCKER_GHCR_IO_PASSWORD:
+        from_secret: renovate_github_token
     commands:
       - renovate
