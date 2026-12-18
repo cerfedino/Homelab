@@ -67,7 +67,7 @@ releases:
     namespace: local-path-provisioner
     createNamespace: true
     chart: containeroo/local-path-provisioner
-    version: "0.0.38"
+    version: "0.0.39"
     wait: true
     values:
       - local-path-provisioner/values.yaml
