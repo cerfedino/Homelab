@@ -29,6 +29,17 @@
         },
         {
             "customType": "regex",
+            "description": "Container images in app-template values templates",
+            "managerFilePatterns": [
+                "/^30-applications/.+\\.yaml\\.gotmpl$/"
+            ],
+            "matchStrings": [
+                "repository: (?<depName>[a-z0-9.\\-/]+)\\s+tag: \"?(?<currentValue>[a-zA-Z0-9][\\w.\\-]*)\"?"
+            ],
+            "datasourceTemplate": "docker"
+        },
+        {
+            "customType": "regex",
             "description": "npm packages run through npx in gotmpl-templated manifests",
             "managerFilePatterns": [
                 "/^30-applications/.+/extras/.+\\.yaml\\.gotmpl$/"
