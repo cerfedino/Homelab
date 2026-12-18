@@ -8,6 +8,7 @@ controllers:
     pod:
       annotations:
         k8up.io/backupcommand: sh -c 'sqlite3 /data/approvals.db .dump'
+        k8up.io/backupcommand-container: sqlite
         k8up.io/file-extension: .sql
       securityContext:
         fsGroup: 10001
@@ -173,7 +174,7 @@ secrets:
     forceRename: nextcloud-mcp-ghcr
     type: kubernetes.io/dockerconfigjson
     stringData:
-      .dockerconfigjson: {{ dict "auths" (dict "ghcr.io" (dict "auth" (printf "%s:%s" $secrets.ghcr_pull_username $secrets.ghcr_pull_token | b64enc))) | toJson | quote }}
+      .dockerconfigjson: {{ dict "auths" (dict "ghcr.io" (dict "auth" (printf "%s:%s" .Values.ghcr.username .Values.ghcr.token | b64enc))) | toJson | quote }}
   nextcloud-mcp:
     forceRename: nextcloud-mcp-secrets
     stringData:

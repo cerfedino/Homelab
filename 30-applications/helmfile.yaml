@@ -3,6 +3,7 @@ environments:
     values:
       - ../10-infra/generated/generated.infra.yaml
       - smtp.enc.yaml
+      - ghcr.enc.yaml
 ---
 repositories:
   - name: cilium
