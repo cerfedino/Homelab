@@ -15,5 +15,22 @@
   },
   "[opentofu]": {
     "editor.defaultFormatter": "opentofu.vscode-opentofu"
+  },
+  "vs-kubernetes": {
+    "vs-kubernetes.namespace": "",
+    "vs-kubernetes.kubectl-path": "${workspaceFolder}/.devbox/nix/profile/default/bin/kubectl",
+    "vs-kubernetes.helm-path": "${workspaceFolder}/.devbox/nix/profile/default/bin/helm",
+    "vs-kubernetes.minikube-path": "",
+    "vs-kubernetes.kubectlVersioning": "user-provided",
+    "vs-kubernetes.outputFormat": "yaml",
+    "vs-kubernetes.kubeconfig": "${workspaceFolder}/20-bootstrap/generated.kubeconfig.yaml",
+    "vs-kubernetes.autoCleanupOnDebugTerminate": false,
+    "vs-kubernetes.nodejs-autodetect-remote-root": true,
+    "vs-kubernetes.nodejs-remote-root": "",
+    "vs-kubernetes.nodejs-debug-port": 9229,
+    "vs-kubernetes.dotnet-vsdbg-path": "~/vsdbg/vsdbg",
+    "vs-kubernetes.local-tunnel-debug-provider": "",
+    "checkForMinikubeUpgrade": true,
+    "imageBuildTool": "Docker"
   }
 }
