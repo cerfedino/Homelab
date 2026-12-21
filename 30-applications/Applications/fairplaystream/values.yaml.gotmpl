@@ -1,0 +1,297 @@
+{{- $app := readFile "app.enc.yaml" | fromYaml }}
+{{- $host := index $app.hosts 0 }}
+{{- $secrets := readFile "secrets.enc.yaml" | fromYaml }}
+controllers:
+  backend:
+    pod:
+      imagePullSecrets:
+        - name: fairplaystream-ghcr
+    containers:
+      app:
+        image:
+          repository: ghcr.io/cerfedino/fairplaystream-backend
+          tag: v1.5.0
+        env:
+          - name: POSTGRES_HOST
+            value: fairplaystream-postgres
+          - name: POSTGRES_USER
+            value: fairplaystream
+          - name: POSTGRES_DB
+            value: fairplaystream
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-postgres
+                key: password
+          - name: PORTRAITS_DIR
+            value: /data/portraits
+          - name: RESTREAM_CLIENT_ID
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: restream_client_id
+          - name: RESTREAM_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: restream_client_secret
+          - name: YOUTUBE_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: youtube_api_key
+        ports:
+          - containerPort: 8081
+        probes:
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /api/openapi.json
+                port: 8081
+              initialDelaySeconds: 5
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+  frontend:
+    pod:
+      imagePullSecrets:
+        - name: fairplaystream-ghcr
+    containers:
+      app:
+        image:
+          repository: ghcr.io/cerfedino/fairplaystream-frontend
+          tag: v1.5.0
+        env:
+          - name: POSTGRES_HOST
+            value: fairplaystream-postgres
+          - name: POSTGRES_USER
+            value: fairplaystream
+          - name: POSTGRES_DB
+            value: fairplaystream
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-postgres
+                key: password
+          - name: BETTER_AUTH_URL
+            value: https://{{ $host }}
+          - name: BETTER_AUTH_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: better_auth_secret
+          - name: DEFAULT_ADMIN_EMAIL
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: default_admin_email
+          - name: DEFAULT_ADMIN_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: default_admin_password
+          - name: SMTP_HOST
+            value: {{ .Values.smtp.host | quote }}
+          - name: SMTP_PORT
+            value: {{ .Values.smtp.port | quote }}
+          - name: SMTP_USER
+            value: {{ .Values.smtp.username | quote }}
+          - name: SMTP_FROM
+            value: {{ .Values.smtp.from | quote }}
+          - name: SMTP_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-secrets
+                key: smtp_password
+        ports:
+          - containerPort: 3000
+        probes:
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: 3000
+              initialDelaySeconds: 5
+          # A startup hook that failed (database not up yet) leaves the server running but answering 500
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /api/auth/ok
+                port: 3000
+              initialDelaySeconds: 15
+              periodSeconds: 10
+              failureThreshold: 3
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+  postgres:
+    pod:
+      annotations:
+        k8up.io/backupcommand: sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dumpall --clean -U "$POSTGRES_USER"'
+        k8up.io/file-extension: .sql
+    containers:
+      app:
+        image:
+          repository: postgres
+          tag: "18.6"
+        env:
+          # subdirectory: initdb refuses the mount point itself (lost+found)
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+          - name: POSTGRES_USER
+            value: fairplaystream
+          - name: POSTGRES_DB
+            value: fairplaystream
+          - name: POSTGRES_INITDB_ARGS
+            value: "--data-checksums"
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: fairplaystream-postgres
+                key: password
+        ports:
+          - containerPort: 5432
+        probes:
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              exec:
+                command: ["pg_isready", "-U", "fairplaystream", "-d", "fairplaystream"]
+              initialDelaySeconds: 10
+        resources:
+          requests:
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+
+service:
+  backend:
+    controller: backend
+    ports:
+      http:
+        port: 8081
+  frontend:
+    controller: frontend
+    ports:
+      http:
+        port: 3000
+  postgres:
+    controller: postgres
+    ports:
+      postgres:
+        port: 5432
+
+persistence:
+  portraits:
+    forceRename: fairplaystream-portraits
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    storageClass: proxmox-data-zfs
+    size: 1Gi
+    annotations:
+      helm.sh/resource-policy: keep
+    advancedMounts:
+      backend:
+        app:
+          - path: /data/portraits
+  postgres-data:
+    forceRename: fairplaystream-postgres-data
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    storageClass: proxmox-data-zfs
+    size: 5Gi
+    annotations:
+      helm.sh/resource-policy: keep
+      # the pod's backupcommand dump covers it
+      k8up.io/backup: "false"
+    advancedMounts:
+      postgres:
+        app:
+          - path: /var/lib/postgresql/data
+
+secrets:
+  secrets:
+    stringData:
+      better_auth_secret: {{ $secrets.fairplaystream_better_auth_secret | quote }}
+      default_admin_email: {{ $secrets.fairplaystream_default_admin_email | quote }}
+      default_admin_password: {{ $secrets.fairplaystream_default_admin_password | quote }}
+      restream_client_id: {{ $secrets.fairplaystream_restream_client_id | quote }}
+      restream_client_secret: {{ $secrets.fairplaystream_restream_client_secret | quote }}
+      youtube_api_key: {{ $secrets.fairplaystream_youtube_api_key | quote }}
+      smtp_password: {{ .Values.smtp.password | quote }}
+  postgres:
+    stringData:
+      password: {{ $secrets.fairplaystream_postgres_password | quote }}
+  ghcr:
+    type: kubernetes.io/dockerconfigjson
+    stringData:
+      .dockerconfigjson: {{ dict "auths" (dict "ghcr.io" (dict "auth" (printf "%s:%s" .Values.ghcr.username .Values.ghcr.token | b64enc))) | toJson | quote }}
+
+networkpolicies:
+  namespace:
+    podSelector: {}
+    policyTypes: [Ingress]
+    rules:
+      ingress:
+        - from:
+            - podSelector: {}
+  traefik-backend:
+    controller: backend
+    policyTypes: [Ingress]
+    rules:
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik
+  traefik-frontend:
+    controller: frontend
+    policyTypes: [Ingress]
+    rules:
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik
+
+rawResources:
+  fairplaystream:
+    forceRename: fairplaystream
+    manifest:
+      apiVersion: traefik.io/v1alpha1
+      kind: IngressRoute
+      spec:
+        entryPoints: [lan-https, wg-trusted, wg-untrusted]
+        routes:
+          # Better Auth runs inside the frontend
+          - match: Host(`{{ $host }}`) && PathPrefix(`/api/auth/`)
+            kind: Rule
+            services:
+              - name: fairplaystream-frontend
+                port: 3000
+          - match: Host(`{{ $host }}`) && PathPrefix(`/api/`)
+            kind: Rule
+            services:
+              - name: fairplaystream-backend
+                port: 8081
+          - match: Host(`{{ $host }}`)
+            kind: Rule
+            services:
+              - name: fairplaystream-frontend
+                port: 3000
+  backup:
+    forceRename: backup
+    manifest:
+      apiVersion: k8up.io/v1
+      kind: Schedule
+      spec: {{ (tpl (readFile "../../_lib/schedule.yaml.gotmpl") (dict "bucket" "fairplaystream" "Values" .Values) | fromYaml).spec | toYaml | nindent 8 }}
