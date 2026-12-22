@@ -40,7 +40,7 @@ releases:
   - name: cilium-extras
     namespace: kube-system
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     installed: true
     wait: false
     values:
@@ -59,7 +59,7 @@ releases:
     namespace: csi-proxmox
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - csi-proxmox/extras.yaml.gotmpl
@@ -77,7 +77,7 @@ releases:
     namespace: local-path-provisioner
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - local-path-provisioner/extras.yaml.gotmpl
@@ -86,7 +86,7 @@ releases:
     namespace: cert-manager
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - cert-manager/extras.yaml.gotmpl
@@ -104,7 +104,7 @@ releases:
     namespace: cert-manager
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - cert-manager-issuers/values.yaml.gotmpl
@@ -113,7 +113,7 @@ releases:
     namespace: traefik
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - traefik/extras.yaml.gotmpl
@@ -132,7 +132,7 @@ releases:
     namespace: kuma
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - kuma/values.yaml.gotmpl
@@ -142,7 +142,7 @@ releases:
     namespace: k8up
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - k8up/extras.yaml.gotmpl
@@ -160,7 +160,7 @@ releases:
     namespace: backrest
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - backrest/values.yaml.gotmpl
@@ -171,7 +171,7 @@ releases:
     namespace: pihole
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - pihole/values.yaml.gotmpl
@@ -180,7 +180,7 @@ releases:
     namespace: authentik
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - authentik/extras.yaml.gotmpl
@@ -199,7 +199,7 @@ releases:
     namespace: immich
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/immich/extras.yaml.gotmpl
@@ -217,7 +217,7 @@ releases:
     namespace: vaultwarden
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/vaultwarden/values.yaml.gotmpl
@@ -226,7 +226,7 @@ releases:
     namespace: windmill
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/windmill/extras.yaml.gotmpl
@@ -244,7 +244,7 @@ releases:
     namespace: shortener
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/shortener/values.yaml.gotmpl
@@ -253,7 +253,7 @@ releases:
     namespace: psitransfer
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/psitransfer/values.yaml.gotmpl
@@ -262,7 +262,7 @@ releases:
     namespace: paperless
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/paperless/values.yaml.gotmpl
@@ -271,7 +271,7 @@ releases:
     namespace: tandoor
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/tandoor/values.yaml.gotmpl
@@ -280,7 +280,7 @@ releases:
     namespace: sparkyfitness
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/sparkyfitness/values.yaml.gotmpl
@@ -289,7 +289,7 @@ releases:
     namespace: syncthing
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/syncthing/values.yaml.gotmpl
@@ -298,7 +298,7 @@ releases:
     namespace: woodpecker
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/woodpecker/extras.yaml.gotmpl
@@ -316,7 +316,7 @@ releases:
     namespace: nextcloud
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/nextcloud/extras.yaml.gotmpl
@@ -335,7 +335,7 @@ releases:
     namespace: whoami
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/whoami/values.yaml.gotmpl
@@ -345,7 +345,7 @@ releases:
     namespace: ai
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/ai/extras.yaml.gotmpl
@@ -372,7 +372,7 @@ releases:
     namespace: librechat
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/ai/librechat/values.yaml.gotmpl
@@ -381,7 +381,7 @@ releases:
     namespace: ai
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/ai/values-claudecode.yaml
@@ -391,7 +391,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/media/values.yaml.gotmpl
@@ -418,7 +418,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-sonarr.yaml
@@ -427,7 +427,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-radarr.yaml
@@ -436,7 +436,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-prowlarr.yaml
@@ -445,7 +445,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-flaresolverr.yaml
@@ -454,7 +454,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-qbittorrent.yaml
@@ -463,7 +463,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-bazarr.yaml
@@ -472,7 +472,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-unpackerr.yaml
@@ -481,7 +481,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-grimmory-db.yaml
@@ -490,7 +490,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: true
     values:
       - Applications/media/values-grimmory.yaml
@@ -499,7 +499,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/media/values-autobrr.yaml
@@ -508,7 +508,7 @@ releases:
     namespace: media
     createNamespace: true
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
-    version: "5.3.0"
+    version: "5.4.0"
     wait: false
     values:
       - Applications/media/values-managerscript.yaml
