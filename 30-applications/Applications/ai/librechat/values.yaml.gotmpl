@@ -78,7 +78,7 @@ controllers:
       app:
         image:
           repository: getmeili/meilisearch
-          tag: v1.53.3
+          tag: v1.60.1
         env:
           - name: MEILI_MASTER_KEY
             valueFrom:
@@ -116,7 +116,7 @@ controllers:
         image:
           # Every 8.3.x refuses to start on kernel >= 6.19 (SERVER-121912); the check will be dropped in 8.3.9
           repository: mongo
-          tag: 8.2.12
+          tag: 8.3.17
         env:
           - name: MONGO_TCMALLOC_PER_CPU_CACHE_SIZE_BYTES
             value: "0"
