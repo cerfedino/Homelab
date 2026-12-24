@@ -122,7 +122,7 @@ releases:
     namespace: traefik
     createNamespace: true
     chart: traefik/traefik
-    version: "42.4.3"
+    version: "43.2.0"
     wait: true
     disableValidation: true
     values:
