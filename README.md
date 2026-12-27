@@ -16,8 +16,8 @@ flowchart LR
     boot -- k3s cluster --> apps
 ```
 
-- [`10-infra`](10-infra/README.md) turns tfvars into Proxmox VMs, network bridges, remote VPS, WireGuard addressing, S3 buckets and Ansible inventory.
-- [`20-bootstrap`](20-bootstrap/README.md) configures the VMs and the VPS: the k3s cluster, DNS, floating VIPs for HA, WireGuard tunnels and firewalls.
+- [`10-infra`](10-infra/README.md) turns tfvars into Proxmox VMs, network bridges, remote VPSes, WireGuard addressing, S3 buckets and Ansible inventory.
+- [`20-bootstrap`](20-bootstrap/README.md) configures the VMs and the VPSes: the k3s cluster, DNS, floating VIPs for HA, WireGuard tunnels and firewalls.
 - [`30-applications`](30-applications/README.md) deploys storage, certificates, ingress, identity and the apps behind them, plus the HAProxy and wg-portal stacks on the VPS.
 
 Each stage has its own README going deeper into its design.
