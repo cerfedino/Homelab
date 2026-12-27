@@ -4,86 +4,86 @@ output: prefixed
 
 includes:
   ai:
-    taskfile: Applications/ai
-    dir: Applications/ai
+    taskfile: homelab/Applications/ai
+    dir: homelab/Applications/ai
   csi-proxmox:
-    taskfile: csi-proxmox
-    dir: csi-proxmox
+    taskfile: homelab/csi-proxmox
+    dir: homelab/csi-proxmox
   local-path-provisioner:
-    taskfile: local-path-provisioner
-    dir: local-path-provisioner
+    taskfile: homelab/local-path-provisioner
+    dir: homelab/local-path-provisioner
   cert-manager:
-    taskfile: cert-manager
-    dir: cert-manager
+    taskfile: homelab/cert-manager
+    dir: homelab/cert-manager
   traefik:
-    taskfile: traefik
-    dir: traefik
+    taskfile: homelab/traefik
+    dir: homelab/traefik
   k8up:
-    taskfile: k8up
-    dir: k8up
+    taskfile: homelab/k8up
+    dir: homelab/k8up
   authentik:
-    taskfile: authentik
-    dir: authentik
+    taskfile: homelab/authentik
+    dir: homelab/authentik
   pihole:
-    taskfile: pihole
-    dir: pihole
+    taskfile: homelab/pihole
+    dir: homelab/pihole
   backrest:
-    taskfile: backrest
-    dir: backrest
+    taskfile: homelab/backrest
+    dir: homelab/backrest
   cilium:
-    taskfile: cilium
-    dir: cilium
+    taskfile: homelab/cilium
+    dir: homelab/cilium
   dns:
     taskfile: dns
     dir: dns
   immich:
-    taskfile: Applications/immich
-    dir: Applications/immich
+    taskfile: homelab/Applications/immich
+    dir: homelab/Applications/immich
   kuma:
-    taskfile: kuma
-    dir: kuma
+    taskfile: homelab/kuma
+    dir: homelab/kuma
   librechat:
-    taskfile: Applications/ai/librechat
-    dir: Applications/ai/librechat
+    taskfile: homelab/Applications/ai/librechat
+    dir: homelab/Applications/ai/librechat
   media:
-    taskfile: Applications/media
-    dir: Applications/media
+    taskfile: homelab/Applications/media
+    dir: homelab/Applications/media
   nextcloud:
-    taskfile: Applications/nextcloud
-    dir: Applications/nextcloud
+    taskfile: homelab/Applications/nextcloud
+    dir: homelab/Applications/nextcloud
   paperless:
-    taskfile: Applications/paperless
-    dir: Applications/paperless
+    taskfile: homelab/Applications/paperless
+    dir: homelab/Applications/paperless
   psitransfer:
-    taskfile: Applications/psitransfer
-    dir: Applications/psitransfer
+    taskfile: homelab/Applications/psitransfer
+    dir: homelab/Applications/psitransfer
   shortener:
-    taskfile: Applications/shortener
-    dir: Applications/shortener
+    taskfile: homelab/Applications/shortener
+    dir: homelab/Applications/shortener
   sparkyfitness:
-    taskfile: Applications/sparkyfitness
-    dir: Applications/sparkyfitness
+    taskfile: homelab/Applications/sparkyfitness
+    dir: homelab/Applications/sparkyfitness
   syncthing:
-    taskfile: Applications/syncthing
-    dir: Applications/syncthing
+    taskfile: homelab/Applications/syncthing
+    dir: homelab/Applications/syncthing
   tandoor:
-    taskfile: Applications/tandoor
-    dir: Applications/tandoor
+    taskfile: homelab/Applications/tandoor
+    dir: homelab/Applications/tandoor
   vaultwarden:
-    taskfile: Applications/vaultwarden
-    dir: Applications/vaultwarden
+    taskfile: homelab/Applications/vaultwarden
+    dir: homelab/Applications/vaultwarden
   vps:
     taskfile: vps
     dir: vps
   whoami:
-    taskfile: Applications/whoami
-    dir: Applications/whoami
+    taskfile: homelab/Applications/whoami
+    dir: homelab/Applications/whoami
   windmill:
-    taskfile: Applications/windmill
-    dir: Applications/windmill
+    taskfile: homelab/Applications/windmill
+    dir: homelab/Applications/windmill
   woodpecker:
-    taskfile: Applications/woodpecker
-    dir: Applications/woodpecker
+    taskfile: homelab/Applications/woodpecker
+    dir: homelab/Applications/woodpecker
 
 tasks:
   apps:
@@ -125,5 +125,6 @@ tasks:
 
   setup-helmfile-repos:
     run: once
+    dir: homelab
     cmds:
       - helmfile repos

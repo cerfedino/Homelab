@@ -117,11 +117,18 @@
             "separateMinorPatch": true
         },
         {
-            "description": "Apps sit one level deeper",
+            "description": "Cluster releases sit one level deeper",
             "matchFileNames": [
-                "/^30-applications/Applications/[^/]+/.+/"
+                "/^30-applications/homelab/[^/]+/.+/"
             ],
             "groupName": "{{{lookup (split packageFileDir '/') 2}}}"
+        },
+        {
+            "description": "Apps sit one more level deeper",
+            "matchFileNames": [
+                "/^30-applications/homelab/Applications/[^/]+/.+/"
+            ],
+            "groupName": "{{{lookup (split packageFileDir '/') 3}}}"
         },
         {
             "description": "linuxserver repos have shit legacy tags",
