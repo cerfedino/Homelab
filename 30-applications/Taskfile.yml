@@ -72,9 +72,9 @@ includes:
   vaultwarden:
     taskfile: homelab/Applications/vaultwarden
     dir: homelab/Applications/vaultwarden
-  vps:
-    taskfile: vps
-    dir: vps
+  vps1:
+    taskfile: vps1
+    dir: vps1
   whoami:
     taskfile: homelab/Applications/whoami
     dir: homelab/Applications/whoami
@@ -111,7 +111,7 @@ tasks:
       - syncthing:apply
       - tandoor:apply
       - vaultwarden:apply
-      - vps:apply
+      - vps1:apply
       - whoami:apply
       - windmill:apply
       - woodpecker:apply
