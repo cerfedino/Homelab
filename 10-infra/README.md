@@ -7,7 +7,7 @@ In this stage we create all the infrastructure that the homelab stands on.
 - the VMs ([cloud-init](https://cloud-init.io) Ubuntu 22.04 LTS) and their [Proxmox](https://www.proxmox.com) configuration
 - the network bridges, LAN plus an internal network
 - S3 buckets and the CSI credentials
-- the VPS as an inventory host, and the WireGuard addressing
+- the VPSes as inventory hosts, and the WireGuard addressing
 - the inventory and infra values the later stages consume
 
 ## VMs

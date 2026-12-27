@@ -43,3 +43,33 @@
       loop_control:
         loop_var: network
         label: "{{ network.key }}"
+
+- name: Keep wg-portal's routing rules
+  hosts: proxy_vps
+  become: true
+  tasks:
+    - name: Create the networkd override folder
+      ansible.builtin.file:
+        path: /etc/systemd/networkd.conf.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    # wg-portal routes its peers through its own table and rule, which networkd deletes at every restart unless told otherwise
+    - name: Stop networkd from deleting rules it does not own
+      ansible.builtin.copy:
+        dest: /etc/systemd/networkd.conf.d/foreign-rules.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Network]
+          ManageForeignRoutingPolicyRules=no
+      register: _networkd_foreign_rules
+
+    - name: Restart networkd
+      ansible.builtin.systemd_service:
+        name: systemd-networkd
+        state: restarted
+      when: _networkd_foreign_rules.changed

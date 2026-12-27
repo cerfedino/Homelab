@@ -293,6 +293,21 @@ variable "proxy_vps" {
   }
 }
 
+# The VPS that stores the metrics, logs and traces
+variable "monitoring_vps" {
+  type = object({
+    name                 = string # its Ansible host name
+    address              = string # public IPv4
+    ansible_user         = string
+    ssh_private_key_path = string # relative to REPO_ROOT, like vms
+  })
+
+  validation {
+    condition     = can(cidrhost("${var.monitoring_vps.address}/32", 0))
+    error_message = "monitoring_vps.address must be an IPv4 address."
+  }
+}
+
 # Additional hosts to add to Ansible
 variable "external_hosts" {
   type = map(object({

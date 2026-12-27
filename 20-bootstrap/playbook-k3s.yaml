@@ -57,6 +57,20 @@
 #         update_cache: true
 #       # notify:
 #       #   - docker status
+- name: Node sysctls
+  hosts: k3s_cluster
+  become: true
+  tasks:
+    # containerd's AppArmor profile does not match the stacked label this restriction produces (containerd/containerd#14485)
+    - name: Disable AppArmor unconfined stacking
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-apparmor-containers.conf
+        content: |
+          kernel.apparmor_restrict_unprivileged_unconfined = 0
+    - name: Apply sysctls
+      ansible.builtin.command: sysctl --system
+      changed_when: false
+
 - name: K3s playbook
   ansible.builtin.import_playbook: k3s.orchestration.site
 

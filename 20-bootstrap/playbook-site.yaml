@@ -16,7 +16,7 @@
 # Deploy the Tailscale exit node
 - import_playbook: playbook-tailscale.yaml
 
-# Install Docker on the VPS
+# Install Docker on the VPSes
 - import_playbook: playbook-docker.yaml
 
 # Load the firewall rules
