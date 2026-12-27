@@ -3,7 +3,7 @@
 {{- $pve1 := readFile "app-pve1.enc.yaml" | fromYaml }}
 {{- $pbs1 := readFile "app-pbs1.enc.yaml" | fromYaml }}
 {{- $haos := readFile "app-haos.enc.yaml" | fromYaml }}
-{{- $wgportal := readFile "../../vps/wg-portal/app.enc.yaml" | fromYaml }}
+{{- $wgportal := readFile "../../vps1/wg-portal/app.enc.yaml" | fromYaml }}
 configMaps:
   dynamic:
     forceRename: traefik-dynamic
