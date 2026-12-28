@@ -133,15 +133,17 @@ variable "dnsmasq_upstream_servers" {
   }
 }
 
+# dnsmasq entries for the hosts
 variable "dnsmasq_address_entries" {
-  type = list(object({
-    domain  = string
-    address = string
-  }))
+  type = object({
+    lan            = list(object({ domain = string, address = string })) # Pi-hole serves these too
+    proxy_vps      = list(object({ domain = string, address = string }))
+    monitoring_vps = list(object({ domain = string, address = string }))
+  })
 
   validation {
     condition = alltrue([
-      for entry in var.dnsmasq_address_entries :
+      for entry in flatten(values(var.dnsmasq_address_entries)) :
       length(trimspace(entry.domain)) > 0 && !strcontains(entry.domain, "/")
     ])
     error_message = "dnsmasq_address_entries domains must be non-empty and cannot contain '/'."
@@ -149,7 +151,7 @@ variable "dnsmasq_address_entries" {
 
   validation {
     condition = alltrue([
-      for entry in var.dnsmasq_address_entries :
+      for entry in flatten(values(var.dnsmasq_address_entries)) :
       can(cidrhost("${entry.address}/32", 0)) || can(cidrhost("${entry.address}/128", 0))
     ])
     error_message = "dnsmasq_address_entries addresses must be IP addresses."

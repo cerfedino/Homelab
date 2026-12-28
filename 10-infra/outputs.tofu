@@ -19,7 +19,9 @@ locals {
     { domain = m.fqdn_internal, address = m.ip_internal },
     { domain = m.fqdn_lan,      address = m.ip_lan },
   ]])
-  dnsmasq_all_entries = concat(local.machine_dns_entries, var.dnsmasq_address_entries)
+  dnsmasq_address_entries = merge(var.dnsmasq_address_entries, {
+    lan = concat(local.machine_dns_entries, var.dnsmasq_address_entries.lan)
+  })
 }
 
 # every host Ansible and ssh can log into: the cloud-init guests and the PVE hosts
@@ -61,37 +63,50 @@ output "ansible_yaml_inventory" {
     all = {
       hosts = local.ansible_hosts
       children = {
-        k3s_cluster = {
+        lan = {
           children = {
-            server = {
-              hosts = { for k, v in var.vms : k => null if v.role == "k3s" }
+            k3s_cluster = {
+              children = {
+                server = {
+                  hosts = { for k, v in var.vms : k => null if v.role == "k3s" }
+                }
+              }
+              vars = {
+                kube_vip_cp_address  = var.kube_vip_cp_address
+                kube_vip_svc_address = var.kube_vip_svc_address
+                k3s_server_lan_ips   = [for _, v in var.vms : cidrhost(var.network_lan.cidr, v.vm_id) if v.role == "k3s"]
+                proxmox_cluster_name = var.proxmox_cluster_name
+                k3s_cluster_cidr     = var.k3s_cluster_cidr
+                k3s_service_cidr     = var.k3s_service_cidr
+              }
+            }
+            tailscale_gw = {
+              hosts = { for k, v in var.vms : k => null if v.role == "tailscale" }
+            }
+            generic_vms = {
+              hosts = { for k, v in var.vms : k => null if v.role == "" }
+            }
+            pve = {
+              hosts = { for n in toset([for _, v in var.vms : v.node_name]) : n => null }
             }
           }
           vars = {
-            kube_vip_cp_address  = var.kube_vip_cp_address
-            kube_vip_svc_address = var.kube_vip_svc_address
-            k3s_server_lan_ips   = [for _, v in var.vms : cidrhost(var.network_lan.cidr, v.vm_id) if v.role == "k3s"]
-            proxmox_cluster_name = var.proxmox_cluster_name
-            k3s_cluster_cidr     = var.k3s_cluster_cidr
-            k3s_service_cidr     = var.k3s_service_cidr
+            dnsmasq_address_entries = local.dnsmasq_address_entries.lan
           }
-        }
-        tailscale_gw = {
-          hosts = { for k, v in var.vms : k => null if v.role == "tailscale" }
-        }
-        generic_vms = {
-          hosts = { for k, v in var.vms : k => null if v.role == "" }
-        }
-        pve = {
-          hosts = { for n in toset([for _, v in var.vms : v.node_name]) : n => null }
         }
         vps = {
           children = {
             proxy_vps = {
               hosts = { (var.proxy_vps.name) = null }
+              vars = {
+                dnsmasq_address_entries = local.dnsmasq_address_entries.proxy_vps
+              }
             }
             monitoring_vps = {
               hosts = { (var.monitoring_vps.name) = null }
+              vars = {
+                dnsmasq_address_entries = local.dnsmasq_address_entries.monitoring_vps
+              }
             }
           }
         }
@@ -104,7 +119,6 @@ output "ansible_yaml_inventory" {
       }
       vars = {
         dnsmasq_upstream_servers = var.dnsmasq_upstream_servers
-        dnsmasq_address_entries  = local.dnsmasq_all_entries
         network_lan = {
           cidr    = "${cidrhost(var.network_lan.cidr, 0)}/${split("/", var.network_lan.cidr)[1]}"
           bridge  = var.network_lan.bridge
@@ -181,7 +195,7 @@ output "helmfile_values" {
     traefik_public_nodeport  = var.traefik_public_nodeport
     traefik_private_nodeport = var.traefik_private_nodeport
     dnsmasq_upstream_servers = var.dnsmasq_upstream_servers
-    dnsmasq_address_entries  = local.dnsmasq_all_entries
+    dnsmasq_address_entries  = local.dnsmasq_address_entries
     machines             = local.machines
     proxy_vps            = var.proxy_vps
     backup = {

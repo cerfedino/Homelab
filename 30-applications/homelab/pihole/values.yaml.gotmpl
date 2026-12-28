@@ -6,7 +6,7 @@ controllers:
     pod:
       annotations:
         # force a rollout when dnsmasq entries change
-        checksum/dnsmasq: {{ .Values.dnsmasq_address_entries | toYaml | sha256sum }}
+        checksum/dnsmasq: {{ .Values.dnsmasq_address_entries.lan | toYaml | sha256sum }}
     containers:
       app:
         image:
@@ -78,7 +78,7 @@ configMaps:
     forceRename: pihole-dnsmasq
     data:
       02-lan-addresses.conf: |
-{{- range .Values.dnsmasq_address_entries }}
+{{- range .Values.dnsmasq_address_entries.lan }}
         local=/{{ .domain }}/
         address=/{{ .domain }}/{{ .address }}
 {{- end }}
