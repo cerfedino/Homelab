@@ -50,7 +50,7 @@ controllers:
         nameOverride: redis
         image:
           repository: redis
-          tag: 8.10.3-alpine
+          tag: 8.10.5-alpine
         ports:
           - containerPort: 6379
         resources:
@@ -108,7 +108,7 @@ controllers:
         nameOverride: elasticsearch
         image:
           repository: elasticsearch
-          tag: 9.5.5
+          tag: 9.5.7
         env:
           - name: discovery.type
             value: single-node
