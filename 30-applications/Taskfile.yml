@@ -36,6 +36,9 @@ includes:
   dns:
     taskfile: dns
     dir: dns
+  fairplaystream:
+    taskfile: homelab/Applications/fairplaystream
+    dir: homelab/Applications/fairplaystream
   immich:
     taskfile: homelab/Applications/immich
     dir: homelab/Applications/immich
@@ -99,6 +102,7 @@ tasks:
       - authentik:apply
       - pihole:apply
       - backrest:apply
+      - fairplaystream:apply
       - immich:apply
       - kuma:apply
       - librechat:apply
