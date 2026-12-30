@@ -13,6 +13,9 @@ ansible-navigator:
       - src: "${PWD}/../10-infra/keys"
         dest: "${PWD}/../10-infra/keys"
         options: "ro"
+      - src: "${PWD}/../30-applications"
+        dest: "${PWD}/../30-applications"
+        options: "ro"
     container-options:
       - "--userns=keep-id"
       # --ipc=host: keep-id + host IPC can't mount /dev/mqueue

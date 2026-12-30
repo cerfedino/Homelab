@@ -78,6 +78,9 @@ includes:
   vps1:
     taskfile: vps1
     dir: vps1
+  vps2:
+    taskfile: vps2
+    dir: vps2
   whoami:
     taskfile: homelab/Applications/whoami
     dir: homelab/Applications/whoami
@@ -116,6 +119,7 @@ tasks:
       - tandoor:apply
       - vaultwarden:apply
       - vps1:apply
+      - vps2:apply
       - whoami:apply
       - windmill:apply
       - woodpecker:apply

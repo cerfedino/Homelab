@@ -1,0 +1,17 @@
+{# wg-portal's record of this peer #}
+{% set keepalive = peer.PersistentKeepalive.Value %}
+[Interface]
+Address = {{ peer.Addresses | join(', ') }}
+PostUp = wg set %i private-key /etc/wireguard/%i.key
+
+# {{ network.value.hub }}
+[Peer]
+PublicKey = {{ peer.EndpointPublicKey.Value }}
+{% if peer.PresharedKey %}
+PresharedKey = {{ peer.PresharedKey }}
+{% endif %}
+Endpoint = {{ peer.Endpoint.Value }}
+AllowedIPs = {{ peer.AllowedIPs.Value | join(', ') }}
+{% if keepalive %}
+PersistentKeepalive = {{ keepalive }}
+{% endif %}

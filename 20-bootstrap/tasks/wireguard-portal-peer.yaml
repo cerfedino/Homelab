@@ -1,0 +1,57 @@
+---
+# Adds this machine to a wg-portal managed network.
+- name: "Generate the private key ({{ network.key }})"
+  ansible.builtin.shell:
+    cmd: umask 077 && wg genkey > /etc/wireguard/{{ network.key }}.key
+    creates: /etc/wireguard/{{ network.key }}.key
+  register: _wireguard_key
+
+- name: "Read the public key ({{ network.key }})"
+  ansible.builtin.shell:
+    cmd: wg pubkey < /etc/wireguard/{{ network.key }}.key
+  register: _wireguard_public_key
+  changed_when: false
+  check_mode: false
+
+- name: "Ask wg-portal for its peers ({{ network.key }})"
+  ansible.builtin.uri:
+    url: "{{ wg_portal_api }}/peer/by-interface/{{ network.key }}"
+    url_username: "{{ wg_portal_api_user }}"
+    url_password: "{{ wg_portal_api_token }}"
+    force_basic_auth: true
+  delegate_to: "{{ network.value.hub }}"
+  register: _wireguard_portal_peers
+
+- name: "Enroll in wg-portal ({{ network.key }})"
+  ansible.builtin.uri:
+    url: "{{ wg_portal_api }}/provisioning/new-peer"
+    method: POST
+    url_username: "{{ wg_portal_api_user }}"
+    url_password: "{{ wg_portal_api_token }}"
+    force_basic_auth: true
+    body_format: json
+    body:
+      InterfaceIdentifier: "{{ network.key }}"
+      PublicKey: "{{ _wireguard_public_key.stdout }}"
+      DisplayName: "{{ inventory_hostname }}"
+  delegate_to: "{{ network.value.hub }}"
+  changed_when: true
+  register: _wireguard_portal_enrolled
+  when: _wireguard_portal_peers.json | selectattr('Identifier', 'eq', _wireguard_public_key.stdout) | list | length == 0
+
+- name: "Write the interface config ({{ network.key }})"
+  ansible.builtin.template:
+    src: ../templates/wireguard/portal-peer.conf.j2
+    dest: /etc/wireguard/{{ network.key }}.conf
+    owner: root
+    group: root
+    mode: "0600"
+  vars:
+    peer: "{{ _wireguard_portal_enrolled.json if _wireguard_portal_enrolled is changed else (_wireguard_portal_peers.json | selectattr('Identifier', 'eq', _wireguard_public_key.stdout) | first) }}"
+  register: _wireguard_conf
+
+- name: "Bring the interface up, now and at boot ({{ network.key }})"
+  ansible.builtin.systemd_service:
+    name: wg-quick@{{ network.key }}
+    enabled: true
+    state: "{{ 'restarted' if _wireguard_key.changed or _wireguard_conf.changed else 'started' }}"

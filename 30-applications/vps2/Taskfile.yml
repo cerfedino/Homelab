@@ -1,0 +1,13 @@
+version: "3"
+
+tasks:
+  default:
+    cmds:
+      - task: apply
+
+  apply:
+    run: once
+    deps: [':vps1:apply']
+    dir: "{{.TASKFILE_DIR}}/../../20-bootstrap"
+    cmds:
+      - ansible-navigator run ../30-applications/vps2/playbook.yaml

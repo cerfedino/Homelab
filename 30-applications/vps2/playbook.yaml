@@ -1,0 +1,18 @@
+---
+# Enroll the monitoring VPS in the VPN as if it was a homelab users' device.
+- name: Enroll the monitoring VPS as a device in the networks wg-portal runs
+  hosts: monitoring_vps
+  become: true
+  vars_files:
+    - ../vps1/wg-portal/secrets.enc.yaml
+  vars:
+    wg_portal_api: http://127.0.0.1:8888/api/v1
+    wg_portal_api_user: admin@wgportal.local
+    wg_portal_api_token: "{{ admin_api_token }}"
+  tasks:
+    - name: Enroll in each network
+      ansible.builtin.include_tasks: ../../20-bootstrap/tasks/wireguard-portal-peer.yaml
+      loop: "{{ wireguard | dict2items | selectattr('value.portal') | list }}"
+      loop_control:
+        loop_var: network
+        label: "{{ network.key }}"
