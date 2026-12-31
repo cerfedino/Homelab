@@ -6,7 +6,7 @@
         "ansible-navigator": "26.11.0",
         "kubectl": "1.37.2",
         "podman": {
-            "version": "5.8.9",
+            "version": "6.1.4",
             "excluded_platforms": [
                 "aarch64-darwin",
                 "x86_64-darwin"
