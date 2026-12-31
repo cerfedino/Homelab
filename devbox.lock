@@ -153,53 +153,53 @@
         }
       }
     },
-    "ansible@2.21.5": {
-      "last_modified": "2026-12-01T11:01:33Z",
-      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#ansible",
+    "ansible@2.22.0": {
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#ansible",
       "source": "devbox-search",
-      "version": "2.21.5",
+      "version": "2.22.0",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/v07rda4nvqk1vdwr0iigrvaffclawbl4-python3.14-ansible-core-2.21.5",
+              "path": "/nix/store/4v894xwkzringwkjp52h4mymxiyq1azs-python3.14-ansible-core-2.22.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/cxsyl36yn531i81hf6hl5dxh660dafni-python3.14-ansible-core-2.21.5-dist"
+              "path": "/nix/store/1mwpizggnxbi63a22kdwdqkxgvhszyik-python3.14-ansible-core-2.22.0-dist"
             }
           ],
-          "store_path": "/nix/store/v07rda4nvqk1vdwr0iigrvaffclawbl4-python3.14-ansible-core-2.21.5"
+          "store_path": "/nix/store/4v894xwkzringwkjp52h4mymxiyq1azs-python3.14-ansible-core-2.22.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/yimngbbaxsdimbz8m8lzx16103yx684d-python3.14-ansible-core-2.21.5",
+              "path": "/nix/store/6c61df2xjl2xs0r9vx0lbjirxs5cp60k-python3.14-ansible-core-2.22.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/czpnrccsjw3kfnb7vvi7vphgpd332ap5-python3.14-ansible-core-2.21.5-dist"
+              "path": "/nix/store/6g69acd9iais5ly3fl7z4lzk8k7qll68-python3.14-ansible-core-2.22.0-dist"
             }
           ],
-          "store_path": "/nix/store/yimngbbaxsdimbz8m8lzx16103yx684d-python3.14-ansible-core-2.21.5"
+          "store_path": "/nix/store/6c61df2xjl2xs0r9vx0lbjirxs5cp60k-python3.14-ansible-core-2.22.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/q8lzg8xcxckh19zrb32c75za0bydgpcs-python3.14-ansible-core-2.21.5",
+              "path": "/nix/store/plg26pzvv9jrx0wwdw11dv6r273hn2qy-python3.14-ansible-core-2.22.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/mimazwfi48smp8311m6yd6zmirpax7g8-python3.14-ansible-core-2.21.5-dist"
+              "path": "/nix/store/g4p0bax13wsqdxm5gv7hc7fnjnq5npxb-python3.14-ansible-core-2.22.0-dist"
             }
           ],
-          "store_path": "/nix/store/q8lzg8xcxckh19zrb32c75za0bydgpcs-python3.14-ansible-core-2.21.5"
+          "store_path": "/nix/store/plg26pzvv9jrx0wwdw11dv6r273hn2qy-python3.14-ansible-core-2.22.0"
         }
       }
     },
