@@ -122,7 +122,7 @@ releases:
     namespace: traefik
     createNamespace: true
     chart: traefik/traefik
-    version: "42.4.3"
+    version: "43.3.1"
     wait: true
     disableValidation: true
     values:
@@ -316,7 +316,7 @@ releases:
     namespace: woodpecker
     createNamespace: true
     chart: oci://ghcr.io/woodpecker-ci/helm/woodpecker
-    version: "3.7.8"
+    version: "4.0.0"
     wait: true
     values:
       - Applications/woodpecker/values.yaml.gotmpl
